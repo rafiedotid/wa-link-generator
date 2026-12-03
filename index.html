@@ -6,94 +6,131 @@
 <title>WA Link Generator — Buat Link WhatsApp</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#faf6ec;
-  --ink:#1e2a24;
-  --ink-soft:#4c5a52;
-  --stamp:#0f6b3a;
-  --wa:#128c7e;
+  --wa-dark:#075e54;
+  --wa-teal:#128c7e;
+  --wa-green:#25d366;
+  --wa-green-dark:#1da851;
+  --chat-bg:#efeae2;
+  --bubble-out:#dcf8c6;
+  --bubble-in:#ffffff;
+  --ink:#111b21;
+  --ink-soft:#667781;
+  --red:#d92d20;
   --gold:#b98a2f;
-  --red:#b3261e;
-  --rule:#1e2a24;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:#e9e2cf}
 body{
-  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
   color:var(--ink);
   min-height:100vh;
-  padding:28px 16px 48px;
-  background:
-    radial-gradient(circle at 15% 10%, rgba(15,107,58,.07), transparent 42%),
-    radial-gradient(circle at 85% 90%, rgba(18,140,126,.09), transparent 45%),
-    #e9e2cf;
+  background:var(--wa-dark);
+  padding:0;
 }
-.wrap{max-width:620px;margin:0 auto}
-.masthead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:6px 4px 18px;border-bottom:2px solid var(--rule)}
-.masthead .name{font-family:"Fraunces",serif;font-weight:800;font-size:24px;letter-spacing:-.02em}
-.masthead .name em{font-style:normal;color:var(--stamp)}
-.masthead .no{font-size:12px;color:var(--ink-soft)}
-.lede{padding:20px 4px 26px;font-size:16px;line-height:1.75;color:var(--ink-soft);max-width:54ch}
-.lede b{color:var(--ink);font-weight:600}
-.card{
-  background:var(--paper);
-  border:2px solid var(--rule);
-  box-shadow:6px 6px 0 rgba(30,42,36,.9);
-  padding:26px 28px;
-  margin-bottom:20px;
+.phone{
+  max-width:480px;margin:0 auto;min-height:100vh;
+  background-color:var(--chat-bg);
+  background-image:radial-gradient(rgba(7,94,84,.10) 1px, transparent 1.4px);
+  background-size:22px 22px;
+  display:flex;flex-direction:column;
+  box-shadow:0 0 0 1px rgba(0,0,0,.15), 0 0 60px rgba(0,0,0,.35);
 }
-.field{margin-bottom:22px}
-.field:last-child{margin-bottom:0}
-.field label{display:block;font-size:12px;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:10px}
-.field input,.field textarea{
-  width:100%;border:none;border-bottom:2px solid var(--rule);background:transparent;
-  font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600;color:var(--ink);
-  padding:2px 0 8px;outline:none;border-radius:0;
+/* header ala WA */
+.chat-head{
+  background:var(--wa-dark);color:#fff;
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;
+  position:sticky;top:0;z-index:2;
 }
-.field textarea{font-size:16px;font-weight:400;line-height:1.6;min-height:84px;resize:vertical}
-.field input:focus,.field textarea:focus{border-bottom-color:var(--stamp)}
-.field input::placeholder,.field textarea::placeholder{color:#7d8577}
-.hint{font-size:14px;line-height:1.6;color:var(--ink-soft);margin-top:10px}
-.error{font-size:14px;line-height:1.6;color:var(--red);margin-top:8px;display:none}
+.avatar{
+  width:42px;height:42px;border-radius:50%;flex:none;
+  background:var(--wa-green);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:17px;
+}
+.chat-head .who{flex:1;min-width:0}
+.chat-head .who h1{font-size:17px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-head .who p{font-size:12.5px;color:#c8e6c9;margin-top:1px}
+.chat-head .dot{width:10px;height:10px;border-radius:50%;background:var(--wa-green);flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.lede{
+  padding:18px 18px 6px;font-size:15px;line-height:1.7;color:var(--ink-soft);
+}
+.lede b{color:var(--ink)}
+.chat{padding:12px 16px 8px;display:flex;flex-direction:column;gap:10px;flex:1}
+.msg{
+  max-width:88%;padding:12px 14px 10px;border-radius:14px;
+  font-size:15px;line-height:1.6;position:relative;
+  box-shadow:0 1px 1px rgba(0,0,0,.12);
+}
+.msg .time{font-size:11px;color:var(--ink-soft);text-align:right;margin-top:6px}
+.msg.in{background:var(--bubble-in);border-top-left-radius:4px;align-self:flex-start}
+.msg.out{background:var(--bubble-out);border-top-right-radius:4px;align-self:flex-end}
+.msg label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--wa-teal);margin-bottom:8px;text-transform:uppercase}
+.msg input,.msg textarea{
+  width:100%;border:none;background:transparent;outline:none;
+  font-family:inherit;font-size:16px;color:var(--ink);padding:0;resize:vertical;
+}
+.msg textarea{min-height:64px;line-height:1.6}
+.msg input::placeholder,.msg textarea::placeholder{color:#9aa3a7}
+.hint{font-size:13px;line-height:1.6;color:var(--ink-soft);margin-top:8px}
+.error{font-size:13.5px;line-height:1.6;color:var(--red);margin-top:8px;display:none;font-weight:600}
 .error.show{display:block}
 /* bubble hasil */
-.bubble-label{font-size:12px;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:14px}
-.bubble{
-  background:#e7f6ec;border:2px solid var(--wa);border-radius:4px 18px 18px 18px;
-  padding:18px 20px;min-height:76px;
+.result-bubble{cursor:default}
+.result-bubble .link{word-break:break-all;font-weight:600;color:var(--wa-teal);font-size:15.5px}
+.result-bubble .link.empty{color:var(--ink-soft);font-weight:400}
+.result-bubble .preview{
+  margin-top:10px;border-top:1px solid #e9edef;padding-top:10px;
+  display:flex;gap:10px;align-items:center;
 }
-.bubble .link{word-break:break-all;font-size:16px;line-height:1.6;font-weight:600;color:var(--ink)}
-.bubble .link.empty{color:#8a9184;font-weight:400}
-.bubble .meta{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:var(--wa)}
-.bubble .meta .ticks{font-size:15px;letter-spacing:-2px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-button{
-  font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:600;cursor:pointer;
-  padding:14px 20px;min-height:48px;border:2px solid var(--rule);background:var(--paper);color:var(--ink);
-  box-shadow:3px 3px 0 var(--rule);
+.result-bubble .preview .thumb{
+  width:44px;height:44px;border-radius:10px;flex:none;
+  background:var(--wa-green);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;
+}
+.result-bubble .preview .ptitle{font-size:14px;font-weight:700}
+.result-bubble .preview .psub{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+.composer{
+  display:flex;gap:10px;padding:12px 14px 16px;align-items:flex-end;
+  position:sticky;bottom:0;
+  background:linear-gradient(to top, var(--chat-bg) 70%, transparent);
+}
+.btn{
+  font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;border:none;
+  min-height:48px;padding:13px 20px;border-radius:999px;
   transition:transform 150ms cubic-bezier(0.16,1,0.3,1), background-color 150ms cubic-bezier(0.16,1,0.3,1), box-shadow 150ms cubic-bezier(0.16,1,0.3,1);
 }
-button:hover{background:#fff}
-button:active{transform:scale(0.96);box-shadow:1px 1px 0 var(--rule)}
-button.primary{background:var(--ink);color:var(--paper)}
-button.primary:hover{background:#2c3d34}
-button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
-button:disabled:active{transform:none}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.examples{padding:4px 4px 0;font-size:14px;line-height:2.2;color:var(--ink-soft)}
-.examples span{color:var(--ink);font-weight:600}
-.examples button{
-  border:none;background:none;box-shadow:none;padding:6px 4px;font-size:14px;font-weight:500;
-  color:var(--stamp);text-decoration:underline;text-underline-offset:3px;min-height:0;
+.btn:active{transform:scale(0.96)}
+.btn-copy{flex:1;background:var(--wa-green);color:#fff;box-shadow:0 2px 8px rgba(37,211,102,.45)}
+.btn-copy:hover{background:var(--wa-green-dark)}
+.btn-copy:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn-copy:disabled:active{transform:none}
+.btn-send{
+  width:52px;height:52px;min-height:52px;padding:0;flex:none;border-radius:50%;
+  background:var(--wa-teal);color:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px rgba(18,140,126,.45);
 }
-.examples button:hover{background:none;color:var(--ink)}
-.foot{padding:26px 4px 0;font-size:12px;line-height:1.7;color:var(--ink-soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btn-send:hover{background:#0f7a6e}
+.btn-send:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn-send:disabled:active{transform:none}
+.btn-send svg{width:22px;height:22px;margin-left:2px}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips{padding:0 18px 18px;display:flex;gap:8px;flex-wrap:wrap}
+.chips span{font-size:13px;color:var(--ink-soft);align-self:center}
+.chip{
+  font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+  background:#fff;border:1px solid #d1d7db;color:var(--wa-teal);
+  padding:9px 14px;min-height:40px;border-radius:999px;
+  transition:transform 150ms cubic-bezier(0.16,1,0.3,1), background-color 150ms cubic-bezier(0.16,1,0.3,1);
+}
+.chip:hover{background:#f0f2f5}
+.chip:active{transform:scale(0.96)}
+.foot{padding:0 18px 22px;font-size:12px;line-height:1.7;color:var(--ink-soft);text-align:center}
 @media(max-width:520px){
-  .card{padding:22px 20px}
-  .masthead .name{font-size:20px}
-  .field input{font-size:18px}
+  .phone{box-shadow:none}
+  .msg{max-width:94%}
 }
 @media (prefers-reduced-motion: reduce){
   *{transition:none!important;animation:none!important}
@@ -101,51 +138,62 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="masthead">
-    <div class="name">WA Link <em>Generator</em></div>
-    <div class="no">No. 002 — Chat</div>
+<div class="phone">
+  <header class="chat-head">
+    <div class="avatar">WA</div>
+    <div class="who">
+      <h1>WA Link Generator</h1>
+      <p>online — bikin link wa.me + pesan otomatis</p>
+    </div>
+    <div class="dot" aria-hidden="true"></div>
   </header>
 
-  <p class="lede">Buat link <b>wa.me</b> dengan pesan otomatis. Cocok untuk toko online, CS, dan tombol chat di website — pelanggan tinggal klik, langsung kebuka chat-nya.</p>
+  <p class="lede">Buat link <b>wa.me</b> buat toko, CS, atau tombol chat di website. Pelanggan tinggal klik — langsung kebuka chat-nya.</p>
 
-  <main class="card">
-    <div class="field">
+  <main class="chat">
+    <div class="msg out">
       <label for="nomor">Nomor WhatsApp</label>
       <input type="tel" id="nomor" placeholder="0812 3456 7890" autocomplete="off">
-      <div class="hint">Boleh pakai 08xx, 62xx, atau +62. Spasi, tanda hubung, dan tanda plus dibersihkan otomatis.</div>
+      <div class="hint">Boleh 08xx, 62xx, atau +62. Spasi, tanda hubung, dan plus dibersihkan otomatis.</div>
       <div class="error" id="errNomor">Nomor belum valid — pakai nomor Indonesia yang diawali 08 atau 62, minimal 9 digit.</div>
+      <div class="time">sekarang</div>
     </div>
 
-    <div class="field">
+    <div class="msg out">
       <label for="pesan">Pesan otomatis (opsional)</label>
       <textarea id="pesan" placeholder="Halo, saya mau tanya stok produknya."></textarea>
+      <div class="time">sekarang</div>
+    </div>
+
+    <div class="msg in result-bubble">
+      <label>Link hasil</label>
+      <div class="link empty" id="hasil">Isi nomor WhatsApp dulu.</div>
+      <div class="preview" id="preview" hidden>
+        <div class="thumb">💬</div>
+        <div>
+          <div class="ptitle">Chat WhatsApp</div>
+          <div class="psub" id="previewSub">wa.me — klik untuk membuka chat</div>
+        </div>
+      </div>
+      <div class="time"><span id="jamHasil">—</span> ✓✓</div>
     </div>
   </main>
 
-  <section class="card">
-    <div class="bubble-label">LINK HASIL — KLIK UNTUK MENGETES</div>
-    <div class="bubble">
-      <div class="link empty" id="hasil">Isi nomor WhatsApp dulu.</div>
-      <div class="meta"><span>wa.me</span><span class="ticks">✓✓</span></div>
-    </div>
-    <div class="actions">
-      <button class="primary" id="btnCopy" disabled>Salin Link</button>
-      <button id="btnBuka" disabled>Buka di WhatsApp</button>
-    </div>
-  </section>
-
-  <div class="examples">
-    <span>Coba cepat:</span>
-    <button data-nomor="081234567890" data-pesan="Halo, saya mau tanya stok produknya.">Tanya stok</button> ·
-    <button data-nomor="081234567890" data-pesan="Halo, saya mau order. Apakah masih tersedia?">Order produk</button> ·
-    <button data-nomor="081234567890" data-pesan="">Tanpa pesan</button>
+  <div class="composer">
+    <button class="btn btn-copy" id="btnCopy" disabled>Salin Link</button>
+    <button class="btn btn-send" id="btnBuka" disabled aria-label="Buka di WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4l17.4-7.5c.8-.35.8-1.45 0-1.8L3.4 3.6c-.66-.29-1.39.2-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .72.73 1.2 1.39.91z"/></svg>
+    </button>
   </div>
 
-  <footer class="foot">
-    <span>WA Link Generator — open source (MIT)</span>
-    <span>rafiedotid.github.io/wa-link-generator</span>
-  </footer>
+  <div class="chips">
+    <span>Coba cepat:</span>
+    <button class="chip" data-nomor="081234567890" data-pesan="Halo, saya mau tanya stok produknya.">Tanya stok</button>
+    <button class="chip" data-nomor="081234567890" data-pesan="Halo, saya mau order. Apakah masih tersedia?">Order produk</button>
+    <button class="chip" data-nomor="081234567890" data-pesan="">Tanpa pesan</button>
+  </div>
+
+  <footer class="foot">WA Link Generator — open source (MIT) · rafiedotid.github.io/wa-link-generator</footer>
 </div>
 
 <script>
@@ -153,6 +201,9 @@ const nomorEl = document.getElementById("nomor");
 const pesanEl = document.getElementById("pesan");
 const hasilEl = document.getElementById("hasil");
 const errNomor = document.getElementById("errNomor");
+const preview = document.getElementById("preview");
+const previewSub = document.getElementById("previewSub");
+const jamHasil = document.getElementById("jamHasil");
 const btnCopy = document.getElementById("btnCopy");
 const btnBuka = document.getElementById("btnBuka");
 let linkAktif = "";
@@ -162,6 +213,9 @@ function normalisasi(raw) {
   if (n.startsWith("0")) n = "62" + n.slice(1);
   return n;
 }
+function jamSekarang() {
+  return new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+}
 function update() {
   const n = normalisasi(nomorEl.value);
   const kosong = nomorEl.value.trim() === "";
@@ -169,6 +223,8 @@ function update() {
     hasilEl.classList.add("empty");
     hasilEl.textContent = kosong ? "Isi nomor WhatsApp dulu." : "—";
     errNomor.classList.toggle("show", !kosong);
+    preview.hidden = true;
+    jamHasil.textContent = "—";
     linkAktif = "";
     btnCopy.disabled = true; btnBuka.disabled = true;
     return;
@@ -180,11 +236,14 @@ function update() {
   linkAktif = url;
   hasilEl.classList.remove("empty");
   hasilEl.textContent = url;
+  preview.hidden = false;
+  previewSub.textContent = "wa.me/" + n + (pesan ? " — dengan pesan otomatis" : "");
+  jamHasil.textContent = jamSekarang();
   btnCopy.disabled = false; btnBuka.disabled = false;
 }
 nomorEl.addEventListener("input", update);
 pesanEl.addEventListener("input", update);
-document.querySelectorAll(".examples button").forEach(b => {
+document.querySelectorAll(".chips .chip").forEach(b => {
   b.addEventListener("click", () => {
     nomorEl.value = b.dataset.nomor;
     pesanEl.value = b.dataset.pesan;
