@@ -30,4 +30,4 @@ https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20tanya%20stok%20produknya
 
 MIT — bebas dipakai, diubah, dan dibagikan.
 
-Dibuat oleh [Mirai Pedia](https://mirai-pedia.com).
+Dibuat oleh [rafiedotid](https://github.com/rafiedotid), sponsored by [Mirai Pedia](https://mirai-pedia.com).
