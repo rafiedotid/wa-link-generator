@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WA Link Generator — Buat Link WhatsApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf6ec;
+  --ink:#1e2a24;
+  --ink-soft:#4c5a52;
+  --stamp:#0f6b3a;
+  --wa:#128c7e;
+  --gold:#b98a2f;
+  --red:#b3261e;
+  --rule:#1e2a24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#e9e2cf}
+body{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  color:var(--ink);
+  min-height:100vh;
+  padding:28px 16px 48px;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(15,107,58,.07), transparent 42%),
+    radial-gradient(circle at 85% 90%, rgba(18,140,126,.09), transparent 45%),
+    #e9e2cf;
+}
+.wrap{max-width:620px;margin:0 auto}
+.masthead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:6px 4px 18px;border-bottom:2px solid var(--rule)}
+.masthead .name{font-family:"Fraunces",serif;font-weight:800;font-size:24px;letter-spacing:-.02em}
+.masthead .name em{font-style:normal;color:var(--stamp)}
+.masthead .no{font-size:12px;color:var(--ink-soft)}
+.lede{padding:20px 4px 26px;font-size:16px;line-height:1.75;color:var(--ink-soft);max-width:54ch}
+.lede b{color:var(--ink);font-weight:600}
+.card{
+  background:var(--paper);
+  border:2px solid var(--rule);
+  box-shadow:6px 6px 0 rgba(30,42,36,.9);
+  padding:26px 28px;
+  margin-bottom:20px;
+}
+.field{margin-bottom:22px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:12px;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:10px}
+.field input,.field textarea{
+  width:100%;border:none;border-bottom:2px solid var(--rule);background:transparent;
+  font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600;color:var(--ink);
+  padding:2px 0 8px;outline:none;border-radius:0;
+}
+.field textarea{font-size:16px;font-weight:400;line-height:1.6;min-height:84px;resize:vertical}
+.field input:focus,.field textarea:focus{border-bottom-color:var(--stamp)}
+.field input::placeholder,.field textarea::placeholder{color:#7d8577}
+.hint{font-size:14px;line-height:1.6;color:var(--ink-soft);margin-top:10px}
+.error{font-size:14px;line-height:1.6;color:var(--red);margin-top:8px;display:none}
+.error.show{display:block}
+/* bubble hasil */
+.bubble-label{font-size:12px;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:14px}
+.bubble{
+  background:#e7f6ec;border:2px solid var(--wa);border-radius:4px 18px 18px 18px;
+  padding:18px 20px;min-height:76px;
+}
+.bubble .link{word-break:break-all;font-size:16px;line-height:1.6;font-weight:600;color:var(--ink)}
+.bubble .link.empty{color:#8a9184;font-weight:400}
+.bubble .meta{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:var(--wa)}
+.bubble .meta .ticks{font-size:15px;letter-spacing:-2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button{
+  font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:600;cursor:pointer;
+  padding:14px 20px;min-height:48px;border:2px solid var(--rule);background:var(--paper);color:var(--ink);
+  box-shadow:3px 3px 0 var(--rule);
+  transition:transform 150ms cubic-bezier(0.16,1,0.3,1), background-color 150ms cubic-bezier(0.16,1,0.3,1), box-shadow 150ms cubic-bezier(0.16,1,0.3,1);
+}
+button:hover{background:#fff}
+button:active{transform:scale(0.96);box-shadow:1px 1px 0 var(--rule)}
+button.primary{background:var(--ink);color:var(--paper)}
+button.primary:hover{background:#2c3d34}
+button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+button:disabled:active{transform:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.examples{padding:4px 4px 0;font-size:14px;line-height:2.2;color:var(--ink-soft)}
+.examples span{color:var(--ink);font-weight:600}
+.examples button{
+  border:none;background:none;box-shadow:none;padding:6px 4px;font-size:14px;font-weight:500;
+  color:var(--stamp);text-decoration:underline;text-underline-offset:3px;min-height:0;
+}
+.examples button:hover{background:none;color:var(--ink)}
+.foot{padding:26px 4px 0;font-size:12px;line-height:1.7;color:var(--ink-soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:520px){
+  .card{padding:22px 20px}
+  .masthead .name{font-size:20px}
+  .field input{font-size:18px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="name">WA Link <em>Generator</em></div>
+    <div class="no">No. 002 — Chat</div>
+  </header>
+
+  <p class="lede">Buat link <b>wa.me</b> dengan pesan otomatis. Cocok untuk toko online, CS, dan tombol chat di website — pelanggan tinggal klik, langsung kebuka chat-nya.</p>
+
+  <main class="card">
+    <div class="field">
+      <label for="nomor">Nomor WhatsApp</label>
+      <input type="tel" id="nomor" placeholder="0812 3456 7890" autocomplete="off">
+      <div class="hint">Boleh pakai 08xx, 62xx, atau +62. Spasi, tanda hubung, dan tanda plus dibersihkan otomatis.</div>
+      <div class="error" id="errNomor">Nomor belum valid — pakai nomor Indonesia yang diawali 08 atau 62, minimal 9 digit.</div>
+    </div>
+
+    <div class="field">
+      <label for="pesan">Pesan otomatis (opsional)</label>
+      <textarea id="pesan" placeholder="Halo, saya mau tanya stok produknya."></textarea>
+    </div>
+  </main>
+
+  <section class="card">
+    <div class="bubble-label">LINK HASIL — KLIK UNTUK MENGETES</div>
+    <div class="bubble">
+      <div class="link empty" id="hasil">Isi nomor WhatsApp dulu.</div>
+      <div class="meta"><span>wa.me</span><span class="ticks">✓✓</span></div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="btnCopy" disabled>Salin Link</button>
+      <button id="btnBuka" disabled>Buka di WhatsApp</button>
+    </div>
+  </section>
+
+  <div class="examples">
+    <span>Coba cepat:</span>
+    <button data-nomor="081234567890" data-pesan="Halo, saya mau tanya stok produknya.">Tanya stok</button> ·
+    <button data-nomor="081234567890" data-pesan="Halo, saya mau order. Apakah masih tersedia?">Order produk</button> ·
+    <button data-nomor="081234567890" data-pesan="">Tanpa pesan</button>
+  </div>
+
+  <footer class="foot">
+    <span>WA Link Generator — open source (MIT)</span>
+    <span>rafiedotid.github.io/wa-link-generator</span>
+  </footer>
+</div>
+
+<script>
+const nomorEl = document.getElementById("nomor");
+const pesanEl = document.getElementById("pesan");
+const hasilEl = document.getElementById("hasil");
+const errNomor = document.getElementById("errNomor");
+const btnCopy = document.getElementById("btnCopy");
+const btnBuka = document.getElementById("btnBuka");
+let linkAktif = "";
+
+function normalisasi(raw) {
+  let n = raw.replace(/[^0-9]/g, "");
+  if (n.startsWith("0")) n = "62" + n.slice(1);
+  return n;
+}
+function update() {
+  const n = normalisasi(nomorEl.value);
+  const kosong = nomorEl.value.trim() === "";
+  if (kosong || n.length < 9 || n.length > 15 || !n.startsWith("62")) {
+    hasilEl.classList.add("empty");
+    hasilEl.textContent = kosong ? "Isi nomor WhatsApp dulu." : "—";
+    errNomor.classList.toggle("show", !kosong);
+    linkAktif = "";
+    btnCopy.disabled = true; btnBuka.disabled = true;
+    return;
+  }
+  errNomor.classList.remove("show");
+  let url = "https://wa.me/" + n;
+  const pesan = pesanEl.value.trim();
+  if (pesan) url += "?text=" + encodeURIComponent(pesan);
+  linkAktif = url;
+  hasilEl.classList.remove("empty");
+  hasilEl.textContent = url;
+  btnCopy.disabled = false; btnBuka.disabled = false;
+}
+nomorEl.addEventListener("input", update);
+pesanEl.addEventListener("input", update);
+document.querySelectorAll(".examples button").forEach(b => {
+  b.addEventListener("click", () => {
+    nomorEl.value = b.dataset.nomor;
+    pesanEl.value = b.dataset.pesan;
+    update(); nomorEl.focus();
+  });
+});
+btnCopy.addEventListener("click", e => {
+  if (!linkAktif) return;
+  navigator.clipboard.writeText(linkAktif).then(() => {
+    e.target.textContent = "Tersalin ✓";
+    setTimeout(() => e.target.textContent = "Salin Link", 1500);
+  });
+});
+btnBuka.addEventListener("click", () => { if (linkAktif) window.open(linkAktif, "_blank"); });
+</script>
+</body>
+</html>
