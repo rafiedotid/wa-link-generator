@@ -29,3 +29,5 @@ https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20tanya%20stok%20produknya
 ## Lisensi
 
 MIT — bebas dipakai, diubah, dan dibagikan.
+
+Dibuat oleh [Mirai Pedia](https://mirai-pedia.com).
